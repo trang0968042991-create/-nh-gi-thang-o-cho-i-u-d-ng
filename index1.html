@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cổng giám sát quy trình kỹ thuật</title>
+<style>
+:root{--bg:#f3f7f8;--cd:#fff;--tx:#14282e;--mu:#5d7078;--bd:#dbe4e7;--pr:#0f766e;--g:#15803d;--b:#1d4ed8;--a:#b45309;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a1d;--cd:#16262a;--tx:#e6f0f2;--mu:#93a8ae;--bd:#27393e;--pr:#2dd4bf;--g:#4ade80;--b:#60a5fa;--a:#fbbf24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--cd);border-bottom:1px solid var(--bd);padding:10px 14px}
+h1{font-size:17px;margin:0 0 8px}nav{display:flex;gap:6px;max-width:1000px;margin:auto}
+nav button{flex:1;padding:10px 6px;border:1px solid var(--bd);background:transparent;color:var(--mu);border-radius:9px;font:600 14px inherit;cursor:pointer}
+nav button.on{background:var(--pr);border-color:var(--pr);color:#fff}
+main{max-width:1000px;margin:auto;padding:14px}.mu{color:var(--mu)}
+input,select,button{font:inherit}input,select{padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--tx);min-width:0}
+button{padding:9px 14px;border:0;border-radius:8px;background:var(--pr);color:#fff;font-weight:600;cursor:pointer}button.g{background:transparent;border:1px solid var(--bd);color:var(--tx)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-end}.row>div{display:flex;flex-direction:column;gap:3px;flex:1;min-width:140px}.row label{font-size:12px;color:var(--mu)}
+#q{flex:2;min-width:200px}
+details{background:var(--cd);border:1px solid var(--bd);border-radius:10px;margin-bottom:8px}summary{padding:11px 14px;font-weight:600;cursor:pointer}
+.it{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--bd)}.it button{white-space:nowrap;padding:6px 11px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}.card h2{font-size:13px;margin:0 0 10px;color:var(--mu);text-transform:uppercase}
+.kp{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}.kp .card{margin:0}.kp b{font-size:26px;display:block}
+.br{display:grid;grid-template-columns:minmax(90px,170px) 1fr 56px;gap:8px;align-items:center;margin:6px 0;font-size:13px}.br div{background:var(--bg);height:14px;border-radius:7px;overflow:hidden}.br i{display:block;height:100%}.br b{text-align:right}
+.sc{overflow-x:auto;max-height:480px}table{border-collapse:collapse;width:100%;font-size:13px;min-width:780px}th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left}th{position:sticky;top:0;background:var(--cd);color:var(--mu)}
+#md{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column}#md[hidden]{display:none}
+.mh{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;background:var(--cd);border-bottom:1px solid var(--bd)}.mh a{color:var(--pr);margin-right:10px}
+#fr{flex:1;border:0;width:100%}.err{color:#b91c1c}
+</style></head><body>
+<header><h1>🏥 Cổng giám sát quy trình kỹ thuật Điều dưỡng / Hộ sinh</h1>
+<nav><button class="on" data-t="a">📋 Tra cứu &amp; Điền Form</button><button data-t="b">📊 Báo cáo &amp; Phân tích</button></nav></header>
+<main>
+<section id="a"><div class="row"><input id="q" placeholder="Tìm theo tên quy trình hoặc khoa…"><button class="g" id="oa">Mở hết</button><button class="g" id="ca">Thu gọn</button></div><div id="cat" class="mu">Đang tải danh mục…</div></section>
+<section id="b" hidden>
+<div class="row"><div><label>Từ ngày</label><input type="date" id="df"></div><div><label>Đến ngày</label><input type="date" id="dt"></div>
+<div><label>Khoa / Đơn vị</label><select id="fk"></select></div><div><label>Nhân viên được kiểm tra</label><select id="fn"></select></div><div><label>Người giám sát</label><select id="fg"></select></div><div><label>Quy trình kỹ thuật</label><select id="fq"></select></div>
+<button id="lc">Lọc dữ liệu</button><button class="g" id="rs">Đặt lại</button><button class="g" id="rf">⟳ Làm mới</button></div>
+<div id="st" class="mu" style="margin-bottom:10px">Đang tải dữ liệu…</div>
+<div class="kp" id="kp"></div>
+<div class="card"><h2>Tỷ lệ đạt trung bình theo khoa</h2><div id="bk"></div></div>
+<div class="card"><h2>Lịch sử đánh giá (tối đa 300 dòng mới nhất)</h2><div class="sc"><table><thead><tr><th>Dấu thời gian</th><th>Khoa</th><th>Nhân viên được kiểm tra</th><th>Người giám sát</th><th>Quy trình</th><th>Tỷ lệ đạt</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+</section></main>
+<div id="md" hidden><div class="mh"><b id="mt"></b><span><a id="mo" target="_blank" rel="noopener">Mở tab mới ↗</a><button class="g" id="mc">✕ Đóng</button></span></div><iframe id="fr" title="Bảng kiểm"></iframe></div>
+<script>
+/* ====== CẤU HÌNH: dán 2 URL Web App (kết thúc bằng /exec) ====== */
+const CATALOG_API_URL = 'https://script.google.com/macros/s/AKfycbxxznSnw6ml8nJpaHiS4QjSstJNakOPklhAxqVtyqu1qwt0gxPEuUuDYvpeElbWVYtU/exec';
+const SHEET_API_URL   = 'https://script.google.com/macros/s/AKfycbwPHONYro4EHcTYzCCS2qQ6isrDGBYrqIHoriJNJK7vQiV2gH_6yHpVFK3uZEL_u0eQUw/exec?refresh=1';
+/* =============================================================== */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(u){const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw new Error(j.error||'Lỗi dữ liệu');return j}
+let cat=[],rows=[];
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));$('#a').hidden=b.dataset.t!='a';$('#b').hidden=b.dataset.t!='b'});
+/* ---- Tab 1 ---- */
+function drawCat(){const k=$('#q').value.trim().toLowerCase(),g={};
+cat.filter(x=>!k||(x.ten+' '+x.khoa).toLowerCase().includes(k)).forEach(x=>(g[x.khoa]=g[x.khoa]||[]).push(x));
+const ks=Object.keys(g);$('#cat').innerHTML=ks.length?ks.map(n=>`<details${k?' open':''}><summary>${esc(n)} <span class="mu">(${g[n].length})</span></summary>${g[n].map(x=>`<div class="it"><span>${esc(x.ten)}</span><button data-l="${esc(x.link)}" data-n="${esc(x.ten)}">Mở bảng kiểm</button></div>`).join('')}</details>`).join(''):'Không tìm thấy quy trình phù hợp.'}
+$('#q').oninput=drawCat;
+$('#oa').onclick=()=>document.querySelectorAll('#cat details').forEach(d=>d.open=true);
+$('#ca').onclick=()=>document.querySelectorAll('#cat details').forEach(d=>d.open=false);
+$('#cat').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=b.dataset.l;$('#mt').textContent=b.dataset.n;$('#mo').href=l;
+$('#fr').src=l+(l.includes('?')?'&':'?')+'embedded=true';$('#md').hidden=false};
+$('#mc').onclick=()=>{$('#md').hidden=true;$('#fr').src='about:blank'};
+async function loadCat(){try{cat=(await api(CATALOG_API_URL)).data;drawCat()}catch(e){$('#cat').innerHTML='<span class="err">Không tải được danh mục: '+esc(e.message)+'. Kiểm tra CATALOG_API_URL và quyền "Bất kỳ ai".</span>'}}
+/* ---- Tab 2 ---- */
+const num=x=>parseFloat(String(x).replace('%','').replace(',','.')),fd=d=>d.split('-').reverse().join('/');
+const colr=v=>v>=90?'var(--g)':v>=80?'var(--b)':'var(--a)',avg=a=>a.length?a.reduce((s,r)=>s+r.v,0)/a.length:0;
+function fill(sel,arr,all){const c=sel.value;sel.innerHTML=`<option value="">${all}</option>`+arr.map(x=>`<option>${esc(x)}</option>`).join('');sel.value=arr.includes(c)?c:''}
+async function loadData(refresh){$('#st').textContent='Đang tải dữ liệu…';
+try{const j=await api(SHEET_API_URL+(refresh?(SHEET_API_URL.includes('?')?'&':'?')+'refresh=1':''));
+rows=j.data.map(r=>({ts:String(r[0]),d:String(r[0]).slice(0,10),k:r[1],n:r[2],g:r[3],q:r[4],v:num(r[5])})).filter(r=>!isNaN(r.v));
+fill($('#fk'),[...new Set(rows.map(r=>r.k))].sort(),'Tất cả khoa');fill($('#fn'),[...new Set(rows.map(r=>r.n))].sort(),'Tất cả nhân viên');fill($('#fg'),[...new Set(rows.map(r=>r.g))].sort(),'Tất cả người giám sát');fill($('#fq'),[...new Set(rows.map(r=>r.q))].sort(),'Tất cả quy trình');
+$('#st').textContent='Cập nhật lúc '+new Date(j.updated||Date.now()).toLocaleString('vi-VN')+(j.errors&&j.errors.length?' — '+j.errors.length+' nguồn đọc lỗi: '+j.errors.join('; '):'');draw()}
+catch(e){$('#st').innerHTML='<span class="err">Không tải được dữ liệu: '+esc(e.message)+'. Kiểm tra SHEET_API_URL và quyền "Bất kỳ ai".</span>'}}
+function draw(){const f=$('#df').value,t=$('#dt').value,k=$('#fk').value,nv=$('#fn').value,gs=$('#fg').value,q=$('#fq').value;
+const r=rows.filter(x=>(!f||x.d>=f)&&(!t||x.d<=t)&&(!k||x.k==k)&&(!nv||x.n==nv)&&(!gs||x.g==gs)&&(!q||x.q==q)),ks=[...new Set(r.map(x=>x.k))];
+$('#kp').innerHTML=[['Tổng lượt kiểm tra',r.length],['Tỷ lệ đạt trung bình',r.length?avg(r).toFixed(1)+'%':'—'],['Số khoa có dữ liệu',ks.length],['Số nhân viên được kiểm tra',new Set(r.map(x=>x.n)).size]].map(x=>`<div class="card"><b>${x[1]}</b><span class="mu">${x[0]}</span></div>`).join('');
+$('#bk').innerHTML=ks.map(n=>{const a=r.filter(x=>x.k==n);return{n,v:avg(a),c:a.length}}).sort((a,b)=>b.v-a.v).map(o=>`<div class="br"><span title="${esc(o.n)}">${esc(o.n)}</span><div><i style="width:${o.v}%;background:${colr(o.v)}"></i></div><b>${o.v.toFixed(1)}%</b></div>`).join('')||'<span class="mu">Không có dữ liệu.</span>';
+$('#tb').innerHTML=r.slice(0,300).map(x=>`<tr><td>${fd(x.d)} ${esc(x.ts.slice(11,16))}</td><td>${esc(x.k)}</td><td>${esc(x.n)}</td><td>${esc(x.g)}</td><td>${esc(x.q)}</td><td><b style="color:${colr(x.v)}">${x.v.toFixed(1)}%</b></td></tr>`).join('')||'<tr><td colspan=6 class="mu">Không có dữ liệu.</td></tr>'}
+$('#lc').onclick=draw;$('#rf').onclick=()=>loadData(true);
+$('#rs').onclick=()=>{['#df','#dt','#fk','#fn','#fg','#fq'].forEach(s=>$(s).value='');draw()};
+loadCat();loadData(false);
+</script></body></html>
